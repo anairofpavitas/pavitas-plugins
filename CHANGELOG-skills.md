@@ -15,6 +15,11 @@ reference file updates, and debrief-driven edits all get logged here.
 ## [Unreleased]
 
 ### Added
+- **`pavitas-core:infra-session` — automation checklist.** Five questions to answer before
+  building or changing any automation: what starts it, who or what does each step, what they
+  share, where Pavi steps in or stops it, and how Pavi will know it broke. The first four come from
+  Zo's patterns page; the fifth is the house rule that every automation gets a failure alert
+  (one text after sustained failure, one on recovery), as `email-watch.py` and host-timers do.
 - **`raw-capture:clean-draft`, `raw-capture:sort-brainstorm`, `raw-capture:fill-commandments`** —
   the Zo `dictation-to-*` family, with the transcription pipeline stripped out. What was cut: the
   Scribe curl and `keyterms` encoding, `condense.py` and the whole condense stage, the pause table,
