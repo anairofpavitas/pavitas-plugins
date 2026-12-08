@@ -19,6 +19,16 @@ Claude reasons and decides; Zo executes mechanically through the proxy tools. Do
 | Skill optimization with evals | `autoresearch` against the rubric in the target skill's `references/rubric.md` (or §rubrics in the repo README) |
 | Scheduled agent / cron | Zo `Skills/zo-automate-something`. Cron strings are UTC — convert from America/Chicago explicitly and state both in comments |
 
+## Automation checklist (before building or changing one)
+
+Answer all five in a sentence each before writing code. If one has no answer, that's the design gap.
+
+1. **What starts it?** A schedule, an event (new email, file lands, webhook), or a person asking.
+2. **Who or what does each step?** Plain code, a decision model (Jev, Liquid), an LLM, or Pavi. Use the cheapest one that's reliable for the step.
+3. **What do they share?** The files, tables or state each step reads and writes, and where they live.
+4. **Where does Pavi step in or stop it?** The approval point, if any, and the kill switch (env var, disabled flag, service off).
+5. **How will Pavi know it broke?** A failure alert: one text after sustained failure (about an hour), one text on recovery, nothing in between. The pattern lives in `email-watch.py` (`health_fail` / `health_ok`) and host-timers. Silence is not health.
+
 ## Session discipline
 
 1. **Before changing anything:** read the current state of the file/route/automation. Never edit from memory of a past session.
